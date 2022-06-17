@@ -20,3 +20,58 @@ To make the image analysis easier Binarization is carried out on RGB images to o
 ![image](https://user-images.githubusercontent.com/84991555/174307047-4b9fd45a-ee07-477a-aadb-ca1963ed82e8.png)
 ![image](https://user-images.githubusercontent.com/84991555/174307086-e26ec180-648b-4086-9420-8fabbfa886c7.png)
 ![image](https://user-images.githubusercontent.com/84991555/174307124-08518d85-1f6f-471c-8de6-74ef0aeeb239.png)
+
+Part 3: Explanation of Solution
+The steps involved in solution are discussed below: The code is similar for all the three tasks with minute changes made as per the problem statement. 
+
+%% Reading image
+im = imread('Treasure_hard.jpg'); % change name to process other images
+figure.
+imshow(im);
+
+2. Binarization of Image
+
+%% Binarisation
+bin_threshold = 0.05; % parameter to vary
+bin_im = im2bw(im, bin_threshold);
+figure;
+imshow(bin_im);
+
+3. Extracting the connected Components
+
+%% Extracting connected components
+con_com = bwlabel(bin_im);
+figure;
+imshow(label2rgb(con_com));
+
+In this block a function bwlabel is used this function labels the connected objects in the image. These components are then connected to RGB image using label2rgb function. 
+
+%% Computing objects properties
+props = regionprops(con_com);
+props=arrow_finder(im,props);
+
+The properties of labelled components are obtained in an object called props. 
+
+![image](https://user-images.githubusercontent.com/84991555/174308202-45e4fa4b-3e89-4aa3-8c3c-09ffa592bd9f.png)
+
+These properties are then passed to a function called arrow finder which finds arrows and adds their properties to props object. 
+
+![image](https://user-images.githubusercontent.com/84991555/174308556-b3f90ab6-17d6-4a13-ab01-060644fa9a10.png)
+
+This function takes properties of connected objects along with original image as input parameters and classify the arrows as separate object from treasure by identifying presence of yellow dots between arrows. And provides Id to arrow on basis of presence of yellow dots and labels the objects without yellow dots as “Not Arrow”.  
+
+![image](https://user-images.githubusercontent.com/84991555/174308652-ea02cde3-533e-4576-8f29-911c8a6cbe90.png)
+
+![image](https://user-images.githubusercontent.com/84991555/174308690-13ec56c7-ae90-4a79-a347-7ccee367657c.png)
+
+![image](https://user-images.githubusercontent.com/84991555/174308724-0ab292f2-2593-43c5-9966-ba6e1f0d64f2.png)
+
+arrows are labelled as "Not_arrow" as highlighted by red box
+
+![image](https://user-images.githubusercontent.com/84991555/174309055-07ef7ae4-1735-4ab3-b3a9-4aaca0dc1ed3.png)
+
+In this section of code properties of yellow dots are computed. 
+
+![image](https://user-images.githubusercontent.com/84991555/174309774-242ceab4-9f5d-440f-a95b-70bf0a56e94d.png)
+
+
