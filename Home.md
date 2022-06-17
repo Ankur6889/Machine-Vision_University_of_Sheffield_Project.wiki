@@ -24,31 +24,20 @@ To make the image analysis easier Binarization is carried out on RGB images to o
 Part 3: Explanation of Solution
 The steps involved in solution are discussed below: The code is similar for all the three tasks with minute changes made as per the problem statement. 
 
-%% Reading image
-im = imread('Treasure_hard.jpg'); % change name to process other images
-figure.
-imshow(im);
+![image](https://user-images.githubusercontent.com/84991555/174310274-6d4a1140-9477-4b10-b152-713939384503.png)
 
 2. Binarization of Image
 
-%% Binarisation
-bin_threshold = 0.05; % parameter to vary
-bin_im = im2bw(im, bin_threshold);
-figure;
-imshow(bin_im);
+![image](https://user-images.githubusercontent.com/84991555/174310428-5744ad94-f5a5-48f6-9c5c-08af33657d35.png)
 
 3. Extracting the connected Components
 
-%% Extracting connected components
-con_com = bwlabel(bin_im);
-figure;
-imshow(label2rgb(con_com));
+![image](https://user-images.githubusercontent.com/84991555/174310666-90906d76-f89f-484d-be60-85fad51600eb.png)
+
 
 In this block a function bwlabel is used this function labels the connected objects in the image. These components are then connected to RGB image using label2rgb function. 
 
-%% Computing objects properties
-props = regionprops(con_com);
-props=arrow_finder(im,props);
+![image](https://user-images.githubusercontent.com/84991555/174310766-e7dba283-c69d-4e70-b449-8529276154da.png)
 
 The properties of labelled components are obtained in an object called props. 
 
