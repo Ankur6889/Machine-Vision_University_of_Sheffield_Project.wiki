@@ -63,4 +63,27 @@ In this section of code properties of yellow dots are computed.
 
 ![image](https://user-images.githubusercontent.com/84991555/174309774-242ceab4-9f5d-440f-a95b-70bf0a56e94d.png)
 
+This block of code helps in getting all the properties of arrows and corresponding yellow dots in a single object called props. 
+
+![image](https://user-images.githubusercontent.com/84991555/174311576-6292e3f9-3938-498c-a7f7-61aec446b68e.png)
+
+![image](https://user-images.githubusercontent.com/84991555/174311736-83195a86-0b13-41e3-887e-99bb2c0802e2.png)
+
+The image depicted in Figure 36 is obtained after this step: 
+
+![image](https://user-images.githubusercontent.com/84991555/174311843-2d35ede1-0616-41c1-9e81-5621cf15f0a2.png)
+
+8.Findig Arrow:
+
+![image](https://user-images.githubusercontent.com/84991555/174311988-9aa4da19-a58f-48b9-a7b1-6a947530c7ec.png)
+
+The approaching vector the directional directive obtained by subtracting the co-ordinates of centroid of yellow dot by centroid of arrow. We increment this directional directive with the distance between centroid of yellow dot and centroid of arrow when the acquired coordinates enter the boundary of a bounding box the control transfers to that arrow and the same procedure is repeated till the treasure is reached. 
+
+![image](https://user-images.githubusercontent.com/84991555/174312161-8f6e82b7-efef-4e55-bc6d-0d8728798189.png)
+
+The mechanism for detecting the co-ordinates reaching inside the bounding box is given by the following line of code. 
+
+![image](https://user-images.githubusercontent.com/84991555/174312366-cb2aa32e-cb9d-4f20-80a3-1c268e2ab3a3.png)
+
+The complete code has been attached and can be seen 
 
